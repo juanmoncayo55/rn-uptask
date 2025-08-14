@@ -1,20 +1,104 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React from 'react';
 
-export default function App() {
+import {
+  Text,
+  View,
+} from 'react-native';
+import {NativeBaseProvider} from 'native-base'
+
+// React Navigation
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+
+import Login from "./views/Login";
+import CrearCuenta from "./views/CrearCuenta";
+import Proyectos from "./views/Proyectos";
+import NuevoProyecto from "./views/NuevoProyecto";
+import Proyecto from "./views/Proyecto";
+
+const Stack = createNativeStackNavigator();
+
+const App = () => {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <>
+      <NativeBaseProvider>
+        <NavigationContainer>
+          <Stack.Navigator
+            initialRouteName="Login"
+          >
+            <Stack.Screen
+              name="Login"
+              component={Login}
+              options={{
+                title: "Iniciar Sesión",
+                headerShown: false
+              }}
+            />
+            <Stack.Screen
+              name="CrearCuenta"
+              component={CrearCuenta}
+              options={{
+                title: "Crear Cuenta",
+                headerStyle: {
+                  backgroundColor: '#28303B'
+                },
+                headerTintColor: "#FFF",
+                headerTitleAlign: "center",
+                headerTitleStyle:{
+                  fontWeight: "bold"
+                }
+              }}
+            />
+            <Stack.Screen
+              name="Proyectos"
+              component={Proyectos}
+              options={{
+                title: "Proyectos",
+                headerStyle: {
+                  backgroundColor: '#28303B'
+                },
+                headerTintColor: "#FFF",
+                headerTitleAlign: "center",
+                headerTitleStyle:{
+                  fontWeight: "bold"
+                }
+              }}
+            />
+            <Stack.Screen
+              name="NuevoProyecto"
+              component={NuevoProyecto}
+              options={{
+                title: "Nuevo Proyecto",
+                headerStyle: {
+                  backgroundColor: '#28303B'
+                },
+                headerTintColor: "#FFF",
+                headerTitleAlign: "center",
+                headerTitleStyle:{
+                  fontWeight: "bold"
+                }
+              }}
+            />
+            <Stack.Screen
+              name="Proyecto"
+              component={Proyecto}
+              options={ ({route}) => ({
+                title: route.params.proyecto.nombre,
+                headerStyle: {
+                  backgroundColor: '#28303B'
+                },
+                headerTintColor: "#FFF",
+                headerTitleAlign: "center",
+                headerTitleStyle:{
+                  fontWeight: "bold"
+                }
+              }) }
+            />
+          </Stack.Navigator>
+        </NavigationContainer>
+      </NativeBaseProvider>
+    </>
   );
 }
 
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
+export default App;
